@@ -5,7 +5,7 @@
 
 static int scale = 10; // скольким пикселям соответствует одно деление
 
-int fn(int x) {
+float fn(float x) {
     return x*x;
 }
 
@@ -21,15 +21,19 @@ int main(void)
         DrawLine(0, HEIGHT/2, WIDTH, HEIGHT/2, GRAY);
         DrawLine(WIDTH/2, HEIGHT, WIDTH/2, 0, GRAY);
 
+        Vector2 points[WIDTH];
+        
         for (int i = 0; i < WIDTH; ++i) {
-            int x_un = (i - WIDTH / 2) / scale;
-            int y_un = fn(x_un);
+            float x_un = ((float)i - (float)WIDTH / 2) / scale;
+            float y_un = fn(x_un);
 
-            int x_px = x_un * scale + WIDTH / 2;
-            int y_px = HEIGHT / 2 - y_un * scale;
-
-            DrawPixel(x_px, y_px, WHITE);
+            float x_px = (float)x_un * scale + (float)WIDTH / 2;
+            float y_px = (float)HEIGHT / 2 - (float)y_un * scale;
+            
+            points[i] = (Vector2){ .x = x_px, .y = y_px };
         }
+
+        DrawLineStrip(points, WIDTH, WHITE);
 
         if (IsKeyPressed(KEY_W)) scale *= 2;
         if (IsKeyPressed(KEY_S)) {
