@@ -1,5 +1,4 @@
 #include <raylib.h>
-#include <stdio.h>
 
 #define WIDTH 800
 #define HEIGHT 600
@@ -16,18 +15,12 @@ void DrawCoordinateGrid() {
 
     for (int i = WIDTH/2; i < WIDTH; i += scale_x) {
         DrawLine(i, HEIGHT, i, 0, DARKGRAY);
-    }
-
-    for (int i = WIDTH/2; i > 0; i -= scale_x) {
-        DrawLine(i, HEIGHT, i, 0, DARKGRAY);
+        DrawLine(WIDTH-i, HEIGHT, WIDTH-i, 0, DARKGRAY);
     }
 
     for (int i = HEIGHT/2 + scale_y; i < HEIGHT; i += scale_y) {
         DrawLine(0, i, WIDTH, i, DARKGRAY);
-    }
-
-    for (int i = HEIGHT/2 + scale_y; i > 0; i -= scale_y) {
-        DrawLine(0, i, WIDTH, i, DARKGRAY);
+        DrawLine(0, HEIGHT-i, WIDTH, HEIGHT-i, DARKGRAY);
     }
 
     DrawLine(0, HEIGHT/2, WIDTH, HEIGHT/2, GRAY);
