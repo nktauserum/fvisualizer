@@ -11,7 +11,7 @@ int fn(int x) {
 
 int main(void)
 {
-    InitWindow(WIDTH, HEIGHT, "Raylib Template");
+    InitWindow(WIDTH, HEIGHT, "function visualisation");
     SetTargetFPS(60);
     while (!WindowShouldClose()) {
         BeginDrawing();
@@ -31,9 +31,9 @@ int main(void)
             DrawPixel(x_px, y_px, WHITE);
         }
 
-        if (IsKeyPressed(KEY_W)) scale += 10;
+        if (IsKeyPressed(KEY_W)) scale *= 2;
         if (IsKeyPressed(KEY_S)) {
-            int target = scale - 10;
+            int target = scale / 2;
             if (target > 0) scale = target;
         }
         if (IsKeyPressed(KEY_Q)) CloseWindow(); 
