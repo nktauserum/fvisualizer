@@ -3,8 +3,10 @@
 #define WIDTH 800
 #define HEIGHT 600
 
+#define SCALE 10 // скольким пикселям соответствует одно деление
+
 int fn(int x) {
-    return x;
+    return x*x;
 }
 
 int main(void)
@@ -20,10 +22,13 @@ int main(void)
         DrawLine(WIDTH/2, HEIGHT, WIDTH/2, 0, GRAY);
 
         for (int i = 0; i < WIDTH; ++i) {
-            int x = i - WIDTH / 2;
-            int y = fn(x);
+            int x_un = (i - WIDTH / 2) / SCALE;
+            int y_un = fn(x_un);
 
-            DrawPixel(i, HEIGHT / 2 - y, WHITE);
+            int x_px = x_un * SCALE + WIDTH / 2;
+            int y_px = HEIGHT / 2 - y_un * SCALE;
+
+            DrawPixel(x_px, y_px, WHITE);
         }
 
         EndDrawing();
