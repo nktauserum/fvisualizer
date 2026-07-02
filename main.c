@@ -5,15 +5,13 @@
 #define HEIGHT 600
 
 static int scale_x = 40; 
-static int scale_y = 40; 
+static int scale_y = 160; 
 
 float fn(float x) {
     return sin(x);
 }
 
 void DrawCoordinateGrid() {
-    int min_distance_px = 40;
-
     for (int i = WIDTH/2; i < WIDTH; i += scale_x * PI) {
         DrawLine(i, HEIGHT, i, 0, DARKGRAY);
         DrawLine(WIDTH-i, HEIGHT, WIDTH-i, 0, DARKGRAY);
