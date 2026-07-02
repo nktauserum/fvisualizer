@@ -1,4 +1,5 @@
 #include <raylib.h>
+#include <math.h>
 
 #define WIDTH 800
 #define HEIGHT 600
@@ -7,7 +8,7 @@ static int scale_x = 40;
 static int scale_y = 40; 
 
 float fn(float x) {
-    return x*x;
+    return sin(x);
 }
 
 void DrawCoordinateGrid() {
