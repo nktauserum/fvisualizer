@@ -14,7 +14,7 @@ float fn(float x) {
 void DrawCoordinateGrid() {
     int min_distance_px = 40;
 
-    for (int i = WIDTH/2; i < WIDTH; i += scale_x) {
+    for (int i = WIDTH/2; i < WIDTH; i += scale_x * PI) {
         DrawLine(i, HEIGHT, i, 0, DARKGRAY);
         DrawLine(WIDTH-i, HEIGHT, WIDTH-i, 0, DARKGRAY);
     }
@@ -33,6 +33,7 @@ int main(void)
 {
     InitWindow(WIDTH, HEIGHT, "function visualisation");
     SetTargetFPS(60);
+    
     while (!WindowShouldClose()) {
         BeginDrawing();
 
